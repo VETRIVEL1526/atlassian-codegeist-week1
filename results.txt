@@ -1,0 +1,21 @@
+priority(True, 5) -> High (expected High)
+priority(False, 2) -> Medium (expected Medium)
+priority(False, 3) -> Low (expected Low)
+priority               3/3 passed
+can_move('To do', 'Done') -> False (expected False)
+can_move('Doing', 'Done') -> True (expected True)
+can_move('Done', 'Doing') -> True (expected True)
+can_move               3/3 passed
+overdue([('BIT-1', 'Doing', -1, 'A'), ('BIT-2', 'To do', 0, ''), ('BIT-3', 'Done', -3, ''), ('BIT-4', 'Doing', 4, 'B')],) -> ['BIT-1'] (expected ['BIT-1'])
+overdue([('BIT-3', 'Done', -3, '')],) -> [] (expected [])
+overdue([],) -> [] (expected [])
+overdue                3/3 passed
+unassigned([('BIT-1', 'Doing', -1, 'A'), ('BIT-2', 'To do', 0, ''), ('BIT-3', 'Done', -3, ''), ('BIT-4', 'Doing', 4, 'B')],) -> ['BIT-2'] (expected ['BIT-2'])
+unassigned([('BIT-3', 'Done', -3, '')],) -> [] (expected [])
+unassigned([],) -> [] (expected [])
+unassigned             3/3 passed
+completion([('BIT-1', 'Doing', -1, 'A'), ('BIT-2', 'To do', 0, ''), ('BIT-3', 'Done', -3, ''), ('BIT-4', 'Doing', 4, 'B')],) -> 25.0 (expected 25.0)
+completion([('BIT-3', 'Done', -3, '')],) -> 100.0 (expected 100.0)
+completion([],) -> 0.0 (expected 0.0)
+completion             3/3 passed
+Total                  15/15 passed
